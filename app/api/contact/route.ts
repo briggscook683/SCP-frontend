@@ -135,6 +135,18 @@ function buildEmailText(payload: SubmissionPayload): string {
   return lines.join('\n');
 }
 
+async function persistSubmission(record: SubmissionPayload & { id: string; createdAt: string }) {
+  if (process.env.NODE_ENV === 'production') {
+    return;
+  }
+
+  const storageDirectory = path.join(process.cwd(), 'storage');
+  const filePath = path.join(storageDirectory, 'quote-submissions.jsonl');
+
+  await mkdir(storageDirectory, { recursive: true });
+  await appendFile(filePath, `${JSON.stringify(record)}\n`, 'utf8');
+}
+
 async function sendSubmissionEmail(payload: SubmissionPayload) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
@@ -181,11 +193,7 @@ export async function POST(request: NextRequest) {
       ...payload
     };
 
-    const storageDirectory = path.join(process.cwd(), 'storage');
-    const filePath = path.join(storageDirectory, 'quote-submissions.jsonl');
-
-    await mkdir(storageDirectory, { recursive: true });
-    await appendFile(filePath, `${JSON.stringify(record)}\n`, 'utf8');
+    await persistSubmission(record);
 
     try {
       await sendSubmissionEmail(payload);
