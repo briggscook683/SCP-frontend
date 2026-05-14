@@ -97,7 +97,7 @@ export function QuoteModalProvider({ children }: { children: ReactNode }) {
                 <div>
                   <h2 className="text-2xl font-semibold text-ink">Request a Quote</h2>
                   <p className="mt-1 text-sm text-slate">
-                    Share your requirements and a DeKoy advisor will respond promptly.
+                    Share your requirements and a Summit Commercial Partners advisor will respond promptly.
                   </p>
                 </div>
                 <button

@@ -1,4 +1,4 @@
-# DeKoy Corporate Website (DeKoy Limited)
+# Summit Commercial Partners Corporate Website
 
 Modern multi-division corporate website built with Next.js App Router, TypeScript, TailwindCSS, and Framer Motion.
 
@@ -15,7 +15,7 @@ Modern multi-division corporate website built with Next.js App Router, TypeScrip
 
 ## Contact Submission
 - API route: `/api/contact`
-- Submissions are emailed to: `abiodun.adekoya@dekoyng.com`
+- Submissions are emailed to: `info@scp-finance.it.com`
 - Submissions are also logged to: `storage/quote-submissions.jsonl`
 - Configure Resend with `.env` (see `.env.example`)
 

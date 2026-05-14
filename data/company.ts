@@ -1,25 +1,26 @@
 export const companyProfile = {
-  name: 'DeKoy Limited',
-  registrationNumber: '9251533',
+  name: 'Summit Commercial Partners',
+  registrationNumber: 'SCP-2026-CONCEPT',
   overview:
-    'DeKoy Limited delivers integrated, end-to-end solutions across Real Estate, Engineering, Telecommunications & IT, Project Management, and General Services - combining technical expertise, operational excellence, and disciplined execution to drive measurable value for clients',
+    'Summit Commercial Partners helps businesses source finance and loan solutions from financial institutions, with a relationship-led brokerage approach focused on clarity, fit, and speed.',
   vision:
-    'To become a trusted and respected multi-sector service provider, delivering sustainable solutions that drive growth, efficiency, and innovation across industries.',
+    'To become a trusted brokerage brand known for making funding decisions simpler, clearer, and more human.',
   mission:
-    'To deliver high-quality real estate, engineering, telecom, and technology solutions through technical competence, effective project management, and a commitment to client satisfaction, safety, and operational excellence.',
+    'To connect clients with suitable lenders and funding structures through informed guidance, efficient packaging, and transparent support from enquiry to outcome.',
   serviceDomains: [
-    'Real Estate',
-    'Engineering',
-    'Telecommunications & Information Technology',
-    'Project Management',
-    'General Services'
+    'Business Loans',
+    'Asset Finance',
+    'Property Finance',
+    'Refinancing',
+    'Invoice Finance',
+    'Specialist Funding'
   ],
   targetCustomers: [
-    'Real Estate Developers and Property Owners',
-    'Engineering and Construction Firms',
-    'Telecommunications Operators (Telcos)',
-    'Oil Field Services Companies',
-    'Original Equipment Manufacturers (OEMs)',
-    'Vendors, Contractors, and Corporate Organizations'
+    'Small and Medium-Sized Businesses',
+    'Property Investors and Developers',
+    'Retail, Hospitality, and Service Operators',
+    'Contractors and Project-Led Businesses',
+    'Professional Firms and Growing Companies',
+    'Founders Reviewing Existing Borrowing'
   ]
 } as const;

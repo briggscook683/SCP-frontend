@@ -1,36 +1,27 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { companyProfile } from '@/data/company';
+import { BrandMark } from '@/components/BrandMark';
 import { siteConfig } from '@/lib/site';
 
 const quickLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/properties', label: 'Properties' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' }
+  { href: '#top', label: 'Home' },
+  { href: '#solutions', label: 'Solutions' },
+  { href: '#process', label: 'Process' },
+  { href: '#audience', label: 'Who We Help' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' }
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-gold/25 brand-band text-white">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-3 lg:px-8">
+    <footer className="border-t border-gold/20 bg-[#071a35] text-white">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr_1fr] lg:px-8">
         <section>
-          <div className="flex items-center gap-3">
-            <span className="relative h-12 w-12 overflow-hidden rounded-lg border border-white/20">
-              <Image
-                src="/assets/dekoy-logo.jpg"
-                alt="DeKoy Limited logo"
-                fill
-                sizes="48px"
-                className="object-cover"
-              />
-            </span>
-            <h2 className="text-xl font-semibold">DeKoy Limited</h2>
-          </div>
-          <p className="mt-3 max-w-sm text-sm text-slate-200">
-            Premium delivery partner across Real Estate, Engineering, Telecommunications & IT, Project Management, and General Services.
+          <BrandMark size="md" tone="light" />
+          <p className="mt-4 max-w-sm text-sm leading-7 text-slate-200">
+            Relationship-led finance brokerage helping businesses and investors source loans and funding solutions from financial institutions.
+          </p>
+          <p className="mt-4 max-w-sm text-xs uppercase tracking-[0.16em] text-gold">
+            Professional, human, and commercially focused support
           </p>
         </section>
         <section>
@@ -83,13 +74,16 @@ export function Footer() {
                 {siteConfig.socials.facebookName}
               </a>
             </li>
-            <li>Registration No: {companyProfile.registrationNumber}</li>
+            <li className="pt-2 text-slate-300">
+              Broker model: We source finance options and do not lend directly.
+            </li>
           </ul>
         </section>
       </div>
-      <div className="border-t border-gold/20">
+      <div className="border-t border-white/10">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-slate-300 sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} DeKoy Limited. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Summit Commercial Partners. All rights reserved.</p>
+          
         </div>
       </div>
     </footer>

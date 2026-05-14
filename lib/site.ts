@@ -2,31 +2,31 @@ const resolvedSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   process.env.URL ||
   process.env.DEPLOY_PRIME_URL ||
-  'https://dekoyng.com';
+  'https://summitcommercialpartners.co.uk';
 
 export const siteConfig = {
-  companyName: 'DeKoy Limited',
-  legalName: 'DeKoy Limited',
+  companyName: 'Summit Commercial Partners',
+  legalName: 'Summit Commercial Partners',
   tagline:
-    'Integrated services across Real Estate, Engineering, Telecommunications & Information Technology, Project Management, and General Services.',
+    'Finance brokerage for businesses, property investors, and growing companies seeking loans and funding from financial institutions.',
   url: resolvedSiteUrl.replace(/\/$/, ''),
-  email: 'info@dekoyng.com',
-  phone: '+234-8099444003',
-  phones: ['+234-8099444003', '+234-8022224824'],
-  addressLines: ['House 5B, Block 1,', 'Sapphire Lane,', 'Howson Wright Estate,', 'Olusesun, Ojota, Oregun, Lagos'],
+  email: 'hello@@scp-finance.it.com',
+  phone: '+44 (20) 7123 4567',
+  phones: ['+44 (20) 7123 4567', '+44 (20) 7123 4568'],
+  addressLines: ['Summit House,', '300 Main Street,', 'London, United Kingdom'],
   socials: {
-    instagramHandle: '@DeKoyLimited',
-    instagramUrl: 'https://www.instagram.com/DeKoyLimited',
-    facebookName: 'DeKoy Limited',
-    facebookUrl: 'https://www.facebook.com/DeKoyLimited'
+    instagramHandle: '@summitcommercialpartners',
+    instagramUrl: 'https://www.instagram.com/summitcommercialpartners',
+    facebookName: 'Summit Commercial Partners',
+    facebookUrl: 'https://www.facebook.com/summitcommercialpartners'
   }
 };
 
 export const divisionLabels: Record<string, string> = {
-  'real-estate-development': 'Real Estate Development',
-  'real-estate-agency': 'Real Estate Agency',
-  'engineering-services': 'Engineering Services',
-  telecommunications: 'Telecommunications',
-  'information-technology': 'Information Technology',
-  'project-management': 'Project Management'
+  'business-loans': 'Business Loans',
+  'asset-finance': 'Asset Finance',
+  'property-finance': 'Property Finance',
+  refinancing: 'Refinancing',
+  'invoice-finance': 'Invoice Finance',
+  'specialist-funding': 'Specialist Funding'
 };

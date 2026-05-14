@@ -3,38 +3,38 @@ import { FaqItem } from '@/lib/types';
 export const faqs: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'How quickly can DeKoy mobilize after project award?',
+    question: 'Is Summit Commercial Partners a lender?',
     answer:
-      'Mobilization timelines depend on project scope, but most assignments begin with a kickoff and site alignment within 5 to 10 business days after contract execution.'
+      'No. Summit Commercial Partners is positioned as a broker, not a lender. The role is to help clients prepare, position, and source suitable finance options from financial institutions and specialist funders.'
   },
   {
     id: 'faq-2',
-    question: 'How do you manage HSE and compliance requirements?',
+    question: 'What types of funding can you help source?',
     answer:
-      'Every project follows an HSE plan, toolbox briefings, risk registers, and documented incident response routines aligned with client and regulatory expectations.'
+      'The site is designed around business loans, asset finance, property finance, refinancing, invoice finance, and other specialist funding needs such as tax funding or merchant cash advances.'
   },
   {
     id: 'faq-3',
-    question: 'Can you work with our procurement and vendor framework?',
+    question: 'Who is this service best suited for?',
     answer:
-      'Yes. We adapt to client procurement processes, approved vendor lists, and governance checkpoints while maintaining traceable delivery documentation.'
+      'It is best suited for businesses, founders, developers, and investors who want guidance comparing funding routes instead of approaching one lender in isolation.'
   },
   {
     id: 'faq-4',
-    question: 'Do you provide support after handover?',
+    question: 'Do you support refinancing existing borrowing?',
     answer:
-      'Yes. We offer structured post-handover support, including maintenance plans, operational stabilization, and periodic performance reviews.'
+      'Yes. Refinancing is one of the core offers on the site, including reviewing current facilities, consolidating debt, and exploring more suitable repayment structures.'
   },
   {
     id: 'faq-5',
-    question: 'How are project timelines and progress communicated?',
+    question: 'What information should a client prepare before applying?',
     answer:
-      'You receive milestone-based plans and periodic status updates with risks, blockers, and next actions so decision-makers can act quickly.'
+      'Typical information includes business details, funding purpose, recent financial performance, trading history, security position if relevant, and the amount or structure being requested.'
   },
   {
     id: 'faq-6',
-    question: 'Can DeKoy execute multi-location programs?',
+    question: 'How does the contact form work right now?',
     answer:
-      'Yes. Our delivery model supports parallel mobilization, regional supervision, and centralized reporting for projects across multiple sites.'
+      'Form submissions are stored locally in the project and can also send email notifications if mailing environment variables are configured during deployment.'
   }
 ];

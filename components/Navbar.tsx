@@ -1,67 +1,63 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { siteConfig } from '@/lib/site';
+import { BrandMark } from './BrandMark';
 import { Icon } from './Icons';
 import { RequestQuoteButton } from './RequestQuoteButton';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/properties', label: 'Properties' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' }
+  { href: '#top', label: 'Home' },
+  { href: '#solutions', label: 'Solutions' },
+  { href: '#process', label: 'Process' },
+  { href: '#audience', label: 'Who We Help' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' }
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/25 bg-white/92 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-slate/10 bg-white/95 backdrop-blur">
+      <div className="border-b border-slate/10 bg-[#f7f8fb]">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 text-xs text-slate sm:px-6 lg:px-8">
+          <p className="uppercase tracking-[0.16em] text-slate">
+            Commercial finance broker helping source the right funding fit
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href={`tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`} className="transition hover:text-ink">
+              Call us
+            </a>
+            <a href={`mailto:${siteConfig.email}`} className="transition hover:text-ink">
+              {siteConfig.email}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3" aria-label="Go to home page">
-          <span className="relative h-11 w-11 overflow-hidden rounded-lg border border-slate/20 shadow-sm">
-            <Image
-              src="/assets/dekoy-logo.jpg"
-              alt="DeKoy Limited logo"
-              fill
-              sizes="44px"
-              className="object-cover"
-              priority
-            />
-          </span>
-          <span>
-            <span className="block text-lg font-semibold tracking-tight text-ink">DeKoy</span>
-            <span className="hidden text-[10px] uppercase tracking-[0.22em] text-accent sm:block">
-              Limited
-            </span>
-          </span>
+          <BrandMark size="sm" tone="dark" variant="full" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-          {navLinks.map((link) => {
-            const active = link.href === '/' ? pathname === '/' : pathname === link.href || pathname.startsWith(`${link.href}/`);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition ${
-                  active ? 'bg-ink text-white' : 'text-slate hover:bg-mist hover:text-ink'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="rounded-full px-4 py-2 text-sm font-medium text-slate transition hover:bg-[#f5f7fb] hover:text-ink"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="hidden md:block">
           <RequestQuoteButton
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-accentDark"
+            className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0c2850]"
+            label="Get Funding Help"
           />
         </div>
 
@@ -80,23 +76,19 @@ export function Navbar() {
       {isOpen ? (
         <div id="mobile-menu" className="border-t border-slate/15 bg-white md:hidden">
           <nav className="space-y-1 px-4 py-4" aria-label="Mobile Primary">
-            {navLinks.map((link) => {
-              const active = link.href === '/' ? pathname === '/' : pathname === link.href || pathname.startsWith(`${link.href}/`);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className={`block rounded-md px-3 py-2 text-sm font-medium ${
-                    active ? 'bg-ink text-white' : 'text-slate hover:bg-mist hover:text-ink'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="block rounded-full px-4 py-2 text-sm font-medium text-slate hover:bg-mist hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            ))}
             <RequestQuoteButton
-              className="mt-3 w-full rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-3 w-full rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white"
+              label="Get Funding Help"
             />
           </nav>
         </div>

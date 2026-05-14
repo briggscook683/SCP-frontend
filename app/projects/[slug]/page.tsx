@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
     title: project.name,
     description: project.summary,
     openGraph: {
-      title: `${project.name} | DeKoy`,
+      title: `${project.name} | Summit Commercial Partners`,
       description: project.summary,
       images: [project.image]
     }

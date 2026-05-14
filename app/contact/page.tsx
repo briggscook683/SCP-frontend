@@ -5,9 +5,9 @@ import { siteConfig } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Contact DeKoy to request a quote for Real Estate, Engineering, Telecommunications & IT, Project Management, and General Services.',
+    'Contact Summit Commercial Partners to request a quote for Real Estate, Engineering, Telecommunications & IT, Project Management, and General Services.',
   openGraph: {
-    title: 'Contact DeKoy',
+    title: 'Contact Summit Commercial Partners',
     description: 'Submit your project requirements and request a quote.',
     images: ['/assets/og-contact.svg']
   }
@@ -85,7 +85,7 @@ export default function ContactPage() {
             <h2 className="px-2 text-lg font-semibold text-ink">Map</h2>
             <div className="mt-3 overflow-hidden rounded-xl border border-slate/15">
               <iframe
-                title="Map showing DeKoy office location in Oregun, Lagos"
+                title="Map showing Summit Commercial Partners office location in Oregun, Lagos"
                 src={mapEmbedUrl}
                 className="h-64 w-full"
                 loading="lazy"

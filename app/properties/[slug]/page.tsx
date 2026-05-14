@@ -27,13 +27,13 @@ export async function generateMetadata({ params }: PropertyDetailPageProps): Pro
     title: `${property.title} | Properties`,
     description: property.summary,
     openGraph: {
-      title: `${property.title} | DeKoy Properties`,
+      title: `${property.title} | Summit Commercial Partners Properties`,
       description: property.summary,
       images: [property.heroImage]
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${property.title} | DeKoy Properties`,
+      title: `${property.title} | Summit Commercial Partners Properties`,
       description: property.summary,
       images: [property.heroImage]
     }
@@ -158,7 +158,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
                 href="/contact"
                 className="inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accentDark"
               >
-                Contact DeKoy
+                Contact Summit Commercial Partners
               </Link>
             </div>
             <div className="mt-5 rounded-xl border border-gold/20 bg-gold/8 p-4 text-sm text-slate">

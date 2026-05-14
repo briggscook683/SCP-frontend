@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuoteModal } from './QuoteModalProvider';
+import { useRouter } from 'next/navigation';
 
 type RequestQuoteButtonProps = {
   divisionId?: string;
@@ -9,18 +9,17 @@ type RequestQuoteButtonProps = {
 };
 
 export function RequestQuoteButton({
-  divisionId,
   className,
-  label = 'Request a Quote'
+  label = 'Request Funding'
 }: RequestQuoteButtonProps) {
-  const { openQuoteModal } = useQuoteModal();
+  const router = useRouter();
 
   return (
     <button
       type="button"
       className={className}
-      onClick={() => openQuoteModal(divisionId)}
-      aria-label={`${label} for ${divisionId ?? 'your project'}`}
+      onClick={() => router.push('/#contact')}
+      aria-label={label}
     >
       {label}
     </button>

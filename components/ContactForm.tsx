@@ -2,16 +2,25 @@
 
 import { ChangeEvent, FormEvent, useState } from 'react';
 import { companyProfile } from '@/data/company';
-import { landingDivisions } from '@/data/landingDivisions';
+
+const financeNeeds = [
+  { value: 'business-loans', label: 'Business Loans' },
+  { value: 'asset-finance', label: 'Asset Finance' },
+  { value: 'property-finance', label: 'Property Finance' },
+  { value: 'refinancing', label: 'Refinancing' },
+  { value: 'invoice-finance', label: 'Invoice Finance' },
+  { value: 'specialist-funding', label: 'Specialist Funding' }
+] as const;
 
 type FormState = {
   fullName: string;
   email: string;
   phone: string;
-  customerType: string;
-  division: string;
-  location: string;
-  projectBrief: string;
+  applicantType: string;
+  financeType: string;
+  fundingAmount: string;
+  timeline: string;
+  message: string;
   attachment: File | null;
 };
 
@@ -19,10 +28,11 @@ const initialState: FormState = {
   fullName: '',
   email: '',
   phone: '',
-  customerType: '',
-  division: '',
-  location: '',
-  projectBrief: '',
+  applicantType: '',
+  financeType: '',
+  fundingAmount: '',
+  timeline: '',
+  message: '',
   attachment: null
 };
 
@@ -56,20 +66,24 @@ export function ContactForm() {
       return 'Please provide a reachable phone number.';
     }
 
-    if (!formState.customerType) {
-      return 'Please select your customer type.';
+    if (!formState.applicantType) {
+      return 'Please select the applicant type.';
     }
 
-    if (!formState.division) {
-      return 'Please select a division.';
+    if (!formState.financeType) {
+      return 'Please select the finance type.';
     }
 
-    if (!formState.location) {
-      return 'Please provide your project location.';
+    if (!formState.fundingAmount) {
+      return 'Please provide the estimated funding amount.';
     }
 
-    if (!formState.projectBrief || formState.projectBrief.length < 20) {
-      return 'Please provide a short project brief (minimum 20 characters).';
+    if (!formState.timeline) {
+      return 'Please share your funding timeline.';
+    }
+
+    if (!formState.message || formState.message.length < 20) {
+      return 'Please provide a short overview of your funding need (minimum 20 characters).';
     }
 
     if (formState.attachment && formState.attachment.size > 5 * 1024 * 1024) {
@@ -98,10 +112,11 @@ export function ContactForm() {
       payload.append('fullName', formState.fullName);
       payload.append('email', formState.email);
       payload.append('phone', formState.phone);
-      payload.append('customerType', formState.customerType);
-      payload.append('division', formState.division);
-      payload.append('location', formState.location);
-      payload.append('projectBrief', formState.projectBrief);
+      payload.append('applicantType', formState.applicantType);
+      payload.append('financeType', formState.financeType);
+      payload.append('fundingAmount', formState.fundingAmount);
+      payload.append('timeline', formState.timeline);
+      payload.append('message', formState.message);
 
       if (formState.attachment) {
         payload.append('attachment', formState.attachment);
@@ -128,10 +143,10 @@ export function ContactForm() {
   };
 
   return (
-    <form className="space-y-4 rounded-2xl border border-slate/15 bg-white p-6 shadow-soft" onSubmit={onSubmit} noValidate>
+    <form className="space-y-5" onSubmit={onSubmit} noValidate>
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="mb-1 block text-sm font-medium text-ink">
+          <label htmlFor="fullName" className="mb-1.5 block text-sm font-medium text-ink">
             Full name
           </label>
           <input
@@ -140,11 +155,11 @@ export function ContactForm() {
             value={formState.fullName}
             onChange={handleInputChange}
             required
-            className="w-full rounded-lg border border-slate/25 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
           />
         </div>
         <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium text-ink">
+          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">
             Email
           </label>
           <input
@@ -154,14 +169,14 @@ export function ContactForm() {
             value={formState.email}
             onChange={handleInputChange}
             required
-            className="w-full rounded-lg border border-slate/25 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
           />
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <label htmlFor="phone" className="mb-1 block text-sm font-medium text-ink">
+          <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-ink">
             Phone
           </label>
           <input
@@ -170,22 +185,22 @@ export function ContactForm() {
             value={formState.phone}
             onChange={handleInputChange}
             required
-            className="w-full rounded-lg border border-slate/25 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
           />
         </div>
         <div>
-          <label htmlFor="customerType" className="mb-1 block text-sm font-medium text-ink">
-            Customer Type
+          <label htmlFor="applicantType" className="mb-1.5 block text-sm font-medium text-ink">
+            Applicant type
           </label>
           <select
-            id="customerType"
-            name="customerType"
-            value={formState.customerType}
+            id="applicantType"
+            name="applicantType"
+            value={formState.applicantType}
             onChange={handleInputChange}
             required
-            className="w-full rounded-lg border border-slate/25 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
           >
-            <option value="">Select customer type</option>
+            <option value="">Select applicant type</option>
             {companyProfile.targetCustomers.map((segment) => (
               <option key={segment} value={segment}>
                 {segment}
@@ -195,58 +210,82 @@ export function ContactForm() {
         </div>
       </div>
 
+      <div className="grid gap-4 md:grid-cols-2">
+        <div>
+          <label htmlFor="financeType" className="mb-1.5 block text-sm font-medium text-ink">
+            Finance type
+          </label>
+          <select
+            id="financeType"
+            name="financeType"
+            value={formState.financeType}
+            onChange={handleInputChange}
+            required
+            className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
+          >
+            <option value="">Select finance type</option>
+            {financeNeeds.map((need) => (
+              <option key={need.value} value={need.value}>
+                {need.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="fundingAmount" className="mb-1.5 block text-sm font-medium text-ink">
+            Funding amount
+          </label>
+          <select
+            id="fundingAmount"
+            name="fundingAmount"
+            value={formState.fundingAmount}
+            onChange={handleInputChange}
+            required
+            className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
+          >
+            <option value="">Select funding amount</option>
+            <option value="Under 50000">Under 50,000</option>
+            <option value="50000-250000">50,000 - 250,000</option>
+            <option value="250000-1000000">250,000 - 1,000,000</option>
+            <option value="1000000-5000000">1,000,000 - 5,000,000</option>
+            <option value="Over 5000000">Over 5,000,000</option>
+          </select>
+        </div>
+      </div>
+
       <div>
-        <label htmlFor="location" className="mb-1 block text-sm font-medium text-ink">
-          Location
+        <label htmlFor="timeline" className="mb-1.5 block text-sm font-medium text-ink">
+          Timeline
         </label>
         <input
-          id="location"
-          name="location"
-          value={formState.location}
+          id="timeline"
+          name="timeline"
+          value={formState.timeline}
           onChange={handleInputChange}
           required
-          className="w-full rounded-lg border border-slate/25 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+          placeholder="e.g. Within 2 weeks"
+          className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
         />
       </div>
 
       <div>
-        <label htmlFor="division" className="mb-1 block text-sm font-medium text-ink">
-          Division
-        </label>
-        <select
-          id="division"
-          name="division"
-          value={formState.division}
-          onChange={handleInputChange}
-          required
-          className="w-full rounded-lg border border-slate/25 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-        >
-          <option value="">Select division</option>
-          {landingDivisions.map((division) => (
-            <option key={division.id} value={division.id}>
-              {division.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="projectBrief" className="mb-1 block text-sm font-medium text-ink">
-          Project brief
+        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-ink">
+          Funding overview
         </label>
         <textarea
-          id="projectBrief"
-          name="projectBrief"
-          value={formState.projectBrief}
+          id="message"
+          name="message"
+          value={formState.message}
           onChange={handleInputChange}
           rows={5}
           required
-          className="w-full rounded-lg border border-slate/25 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+          placeholder="Tell us what the funds are for, any security available, and what outcome you need."
+          className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm leading-7 text-ink placeholder:text-slate/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
         />
       </div>
 
       <div>
-        <label htmlFor="attachment" className="mb-1 block text-sm font-medium text-ink">
+        <label htmlFor="attachment" className="mb-1.5 block text-sm font-medium text-ink">
           Attachment (optional)
         </label>
         <input
@@ -255,13 +294,13 @@ export function ContactForm() {
           type="file"
           onChange={handleFileChange}
           accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
-          className="w-full rounded-lg border border-slate/25 px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-mist file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-ink"
+          className="w-full rounded-xl border border-slate/15 bg-white px-4 py-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#f3ecdd] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-accent"
         />
       </div>
 
       {status === 'success' ? (
         <p className="rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-sm text-accent" role="status">
-          Thank you. Your request has been submitted successfully.
+          Thank you. Your funding enquiry has been submitted successfully.
         </p>
       ) : null}
 
@@ -274,9 +313,9 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="inline-flex items-center justify-center rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0c2850] disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === 'loading' ? 'Submitting...' : 'Submit Request'}
+        {status === 'loading' ? 'Submitting...' : 'Submit Enquiry'}
       </button>
     </form>
   );

@@ -6,9 +6,9 @@ import { companyProfile } from '@/data/company';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Learn about DeKoy Limited, including our company overview, vision, mission, values, and delivery approach.',
+    'Learn about Summit Commercial Partners Limited, including our company overview, vision, mission, values, and delivery approach.',
   openGraph: {
-    title: 'About DeKoy',
+    title: 'About Summit Commercial Partners',
     description: 'Company overview, vision, mission, values, delivery approach, and leadership.',
     images: ['/assets/og-about.svg']
   }
@@ -55,7 +55,7 @@ export default function AboutPage() {
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-16">
           <div>
             <span className="inline-flex items-center rounded-full border border-gold/45 bg-gold/10 px-3 py-1 text-xs font-semibold tracking-wide text-gold">
-              About DeKoy
+              About Summit Commercial Partners
             </span>
             <h1 className="mt-4 font-[var(--font-lora)] text-4xl text-white">Trusted Delivery, Built on Discipline</h1>
             <div className="brand-divider mt-4 max-w-xl" />
@@ -67,7 +67,7 @@ export default function AboutPage() {
           <div className="relative h-72 overflow-hidden rounded-2xl border border-gold/30 bg-white/5">
             <Image
               src="/assets/about-story.jpg"
-              alt="Industrial construction silhouette used for DeKoy company story"
+              alt="Industrial construction silhouette used for Summit Commercial Partners company story"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"

@@ -3,26 +3,26 @@ import { Testimonial } from '@/lib/types';
 export const testimonials: Testimonial[] = [
   {
     id: 't-1',
-    name: 'Tolulope Davids',
-    role: 'CEO',
-    company: 'DTT Properties Limited',
+    name: 'Amina Yusuf',
+    role: 'Managing Director',
+    company: 'Northline Trading',
     quote:
-      'Special thanks to Engineer Abiodun who assisted us to set a clear execution goal and delivery plan on DTT Comfort project. Their technical teams stayed aligned from planning through handover stage.'
+      'We needed funding guidance that felt commercial and realistic, not scripted. The brokerage-style approach made the options easier to compare and the process much less overwhelming.'
   },
   {
     id: 't-2',
-    name: 'Bode Bankole',
-    role: 'Executive Director',
-    company: 'InstiQ',
+    name: 'Daniel Foster',
+    role: 'Property Investor',
+    company: 'Foster Developments',
     quote:
-      'Their building engineering supervision was disciplined and transparent. We had reliable weekly reporting, tight quality controls, and no ambiguity on responsibilities. We thank the team for a job well done.'
+      'What stood out was the clarity. Instead of chasing several lenders separately, we had one point of contact helping us understand which property finance route actually matched the deal.'
   },
   {
     id: 't-3',
-    name: 'Lara Odewale',
-    role: 'Head of Networks',
-    company: 'TelNex Communications',
+    name: 'Rachel Bennett',
+    role: 'Finance Director',
+    company: 'Elm & Co Services',
     quote:
-      'The rollout program was complex across multiple sites, but DeKoy maintained pace without sacrificing standards. Acceptance rates improved from the first quarter.'
+      'The brand promise here feels right for businesses that need fast, informed help with refinancing and working capital. It communicates trust without feeling old-fashioned.'
   }
 ];

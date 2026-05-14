@@ -5,11 +5,11 @@ import { properties } from '@/data/properties';
 export const metadata: Metadata = {
   title: 'Properties',
   description:
-    'Browse DeKoy property listings for sale or rent, including residential opportunities in secure estates and strategic locations.',
+    'Browse Summit Commercial Partners property listings for sale or rent, including residential opportunities in secure estates and strategic locations.',
   openGraph: {
-    title: 'DeKoy Properties',
+    title: 'Summit Commercial Partners Properties',
     description:
-      'Available DeKoy property listings for sale or rent with shareable detail pages and direct enquiry options.',
+      'Available Summit Commercial Partners property listings for sale or rent with shareable detail pages and direct enquiry options.',
     images: [properties[0]?.heroImage ?? '/assets/og-default.svg']
   }
 };
@@ -25,7 +25,7 @@ export default function PropertiesPage() {
           <h1 className="mt-4 font-[var(--font-lora)] text-4xl text-white">Properties for Sale or Rent</h1>
           <div className="brand-divider mt-4 max-w-xl" />
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            Explore current DeKoy property listings with strong estate positioning, quality finishing, and direct
+            Explore current Summit Commercial Partners property listings with strong estate positioning, quality finishing, and direct
             access to our sales team.
           </p>
         </div>
@@ -36,7 +36,7 @@ export default function PropertiesPage() {
           <div>
             <h2 className="font-[var(--font-lora)] text-3xl text-ink">Available Listings</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate sm:text-base">
-              Explore current DeKoy property opportunities presented with clear specifications, location context, and direct enquiry details.
+              Explore current Summit Commercial Partners property opportunities presented with clear specifications, location context, and direct enquiry details.
             </p>
           </div>
           <p className="text-sm font-medium text-accent">Current listing: {properties.length}</p>

@@ -5,18 +5,20 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 
-const CONTACT_RECIPIENT = 'abiodun.adekoya@dekoyng.com';
+const CONTACT_RECIPIENT =
+  process.env.CONTACT_RECIPIENT || 'info@scp-finance.it.com';
 const emailRegex = /^\S+@\S+\.\S+$/;
 
 type SubmissionPayload = {
   source: string;
   fullName: string;
   email: string;
-  phone?: string;
-  customerType?: string;
-  division: string;
-  location?: string;
-  projectBrief: string;
+  phone: string;
+  applicantType?: string;
+  financeType: string;
+  fundingAmount?: string;
+  timeline?: string;
+  message: string;
   attachment?: {
     name: string;
     type: string;
@@ -28,10 +30,11 @@ const requiredForContactPage = [
   'fullName',
   'email',
   'phone',
-  'customerType',
-  'division',
-  'location',
-  'projectBrief'
+  'applicantType',
+  'financeType',
+  'fundingAmount',
+  'timeline',
+  'message'
 ] as const;
 
 function validatePayload(payload: SubmissionPayload): string | null {
@@ -43,12 +46,12 @@ function validatePayload(payload: SubmissionPayload): string | null {
     return 'Invalid email address.';
   }
 
-  if (!payload.division) {
-    return 'Division is required.';
+  if (!payload.financeType) {
+    return 'Finance type is required.';
   }
 
-  if (!payload.projectBrief || payload.projectBrief.length < 10) {
-    return 'Project brief is too short.';
+  if (!payload.message || payload.message.length < 10) {
+    return 'Funding overview is too short.';
   }
 
   if (payload.source !== 'modal') {
@@ -71,11 +74,12 @@ async function parsePayload(request: NextRequest): Promise<SubmissionPayload> {
       source: String(body.source ?? 'unknown').trim(),
       fullName: String(body.fullName ?? '').trim(),
       email: String(body.email ?? '').trim(),
-      phone: body.phone ? String(body.phone).trim() : undefined,
-      customerType: body.customerType ? String(body.customerType).trim() : undefined,
-      division: String(body.division ?? '').trim(),
-      location: body.location ? String(body.location).trim() : undefined,
-      projectBrief: String(body.projectBrief ?? '').trim(),
+      phone: String(body.phone ?? '').trim(),
+      applicantType: body.applicantType ? String(body.applicantType).trim() : undefined,
+      financeType: String(body.financeType ?? '').trim(),
+      fundingAmount: body.fundingAmount ? String(body.fundingAmount).trim() : undefined,
+      timeline: body.timeline ? String(body.timeline).trim() : undefined,
+      message: String(body.message ?? '').trim(),
       attachment: null
     };
   }
@@ -88,10 +92,11 @@ async function parsePayload(request: NextRequest): Promise<SubmissionPayload> {
     fullName: String(formData.get('fullName') ?? '').trim(),
     email: String(formData.get('email') ?? '').trim(),
     phone: String(formData.get('phone') ?? '').trim(),
-    customerType: String(formData.get('customerType') ?? '').trim(),
-    division: String(formData.get('division') ?? '').trim(),
-    location: String(formData.get('location') ?? '').trim(),
-    projectBrief: String(formData.get('projectBrief') ?? '').trim(),
+    applicantType: String(formData.get('applicantType') ?? '').trim(),
+    financeType: String(formData.get('financeType') ?? '').trim(),
+    fundingAmount: String(formData.get('fundingAmount') ?? '').trim(),
+    timeline: String(formData.get('timeline') ?? '').trim(),
+    message: String(formData.get('message') ?? '').trim(),
     attachment:
       attachment instanceof File
         ? {
@@ -105,18 +110,19 @@ async function parsePayload(request: NextRequest): Promise<SubmissionPayload> {
 
 function buildEmailText(payload: SubmissionPayload): string {
   const lines = [
-    'New website quote request',
+    'New website finance enquiry',
     '',
     `Source: ${payload.source}`,
     `Full Name: ${payload.fullName}`,
     `Email: ${payload.email}`,
-    `Phone: ${payload.phone ?? 'N/A'}`,
-    `Customer Type: ${payload.customerType ?? 'N/A'}`,
-    `Division: ${payload.division}`,
-    `Location: ${payload.location ?? 'N/A'}`,
+    `Phone: ${payload.phone || 'N/A'}`,
+    `Applicant Type: ${payload.applicantType ?? 'N/A'}`,
+    `Finance Type: ${payload.financeType}`,
+    `Funding Amount: ${payload.fundingAmount ?? 'N/A'}`,
+    `Timeline: ${payload.timeline ?? 'N/A'}`,
     '',
-    'Project Brief:',
-    payload.projectBrief
+    'Funding Overview:',
+    payload.message
   ];
 
   if (payload.attachment) {
@@ -133,12 +139,8 @@ async function sendSubmissionEmail(payload: SubmissionPayload) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
 
-  if (!apiKey) {
-    throw new Error('RESEND_API_KEY is not configured.');
-  }
-
-  if (!from) {
-    throw new Error('RESEND_FROM_EMAIL is not configured.');
+  if (!apiKey || !from) {
+    return;
   }
 
   const response = await fetch('https://api.resend.com/emails', {
@@ -151,7 +153,7 @@ async function sendSubmissionEmail(payload: SubmissionPayload) {
       from,
       to: [CONTACT_RECIPIENT],
       reply_to: payload.email,
-      subject: `New Quote Request - ${payload.division}`,
+      subject: `New Finance Enquiry - ${payload.financeType}`,
       text: buildEmailText(payload)
     })
   });
@@ -185,7 +187,11 @@ export async function POST(request: NextRequest) {
     await mkdir(storageDirectory, { recursive: true });
     await appendFile(filePath, `${JSON.stringify(record)}\n`, 'utf8');
 
-    await sendSubmissionEmail(payload);
+    try {
+      await sendSubmissionEmail(payload);
+    } catch (error) {
+      console.error('Email delivery failed for finance enquiry:', error);
+    }
 
     return NextResponse.json({ success: true });
   } catch (error) {

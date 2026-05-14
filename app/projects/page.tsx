@@ -4,9 +4,9 @@ import { ProjectsExplorer } from '@/components/ProjectsExplorer';
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Browse DeKoy case studies across six divisions with filtering by division and search.',
+    'Browse Summit Commercial Partners case studies across six divisions with filtering by division and search.',
   openGraph: {
-    title: 'DeKoy Projects',
+    title: 'Summit Commercial Partners Projects',
     description:
       'Case studies and delivery outcomes across Real Estate Development, Real Estate Agency, Engineering Services, Telecommunications, Information Technology, and Project Management.',
     images: ['/assets/og-projects.svg']
@@ -24,7 +24,7 @@ export default function ProjectsPage() {
           <h1 className="mt-4 font-[var(--font-lora)] text-4xl text-white">Project Case Studies</h1>
           <div className="brand-divider mt-4 max-w-xl" />
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            Track delivery outcomes, technical scope, and practical impact from DeKoy engagements across sectors.
+            Track delivery outcomes, technical scope, and practical impact from Summit Commercial Partners engagements across sectors.
           </p>
         </div>
       </section>

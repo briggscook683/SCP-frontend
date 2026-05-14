@@ -15,9 +15,16 @@ body {
   min-height: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   @apply bg-mist text-ink antialiased;
-  background-image: radial-gradient(circle at 90% 0%, rgba(212, 177, 90, 0.08), transparent 32%);
+  background-image:
+    radial-gradient(circle at 90% 0%, rgba(212, 177, 90, 0.08), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(245, 247, 251, 0.96));
+  font-feature-settings: "liga" 1, "kern" 1;
 }
 
 main {
@@ -42,6 +49,13 @@ textarea:focus-visible {
     radial-gradient(circle at 15% 12%, rgba(212, 177, 90, 0.16), transparent 32%),
     radial-gradient(circle at 80% 0%, rgba(199, 206, 216, 0.22), transparent 26%),
     linear-gradient(140deg, rgba(0, 18, 44, 0.06), rgba(138, 100, 24, 0.04));
+}
+
+.hero-shell {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(212, 177, 90, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.08), transparent 24%),
+    linear-gradient(180deg, #071a35 0%, #081f3f 52%, #0c2850 100%);
 }
 
 .brand-band {
