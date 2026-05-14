@@ -28,6 +28,8 @@ Modern multi-division corporate website built with Next.js App Router, TypeScrip
 - `RESEND_API_KEY`
 - `RESEND_FROM_EMAIL`
 - `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_TAWK_PROPERTY_ID`
+- `NEXT_PUBLIC_TAWK_WIDGET_ID`
 6. Redeploy after env vars are set.
 
 ## Project Structure
